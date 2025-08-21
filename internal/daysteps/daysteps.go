@@ -22,20 +22,26 @@ func (ds *DaySteps) Parse(datastring string) (err error) {
 	slice := strings.Split(datastring, ",")
 
 	if len(slice) != 2 {
-		return errors.New("ошибка, некорректные введённые данные")
+		return errors.New("error, incorrect entered data")
 	}
 
 	a1, a2 := slice[0], slice[1]
 
 	steps, err := strconv.Atoi(a1)
-	if err != nil || steps <= 0 {
-		return errors.New("ошибка при преобразовании шагов")
+	if err != nil {
+		return errors.New("error converting steps")
+	}
+	if steps <= 0 {
+		return errors.New("error, incorrect number of steps")
 	}
 	ds.Steps = steps
 
 	duration, err := time.ParseDuration(a2)
-	if err != nil || duration <= 0 {
-		return errors.New("ошибка при преобразовании продолжительности")
+	if err != nil {
+		return errors.New("error converting duration")
+	}
+	if duration <= 0 {
+		return errors.New("error, incorrect duration amount")
 	}
 	ds.Duration = duration
 	return nil

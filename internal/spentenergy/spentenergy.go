@@ -15,16 +15,16 @@ const (
 
 func WalkingSpentCalories(steps int, weight, height float64, duration time.Duration) (float64, error) {
 	if steps <= 0 {
-		return 0, errors.New("ошибка, некорректное количество шагов")
+		return 0, errors.New("error, incorrect number of steps")
 	}
 	if weight <= 0 {
-		return 0, errors.New("ошибка, некорректный вес пользователя")
+		return 0, errors.New("error, incorrect user weight")
 	}
 	if height <= 0 {
-		return 0, errors.New("ошибка, некорректный рост пользователя")
+		return 0, errors.New("error, incorrect user height")
 	}
 	if duration <= 0 {
-		return 0, errors.New("ошибка, некорректная продолжительность бега")
+		return 0, errors.New("error, incorrect running duration")
 	}
 	meanspeed := MeanSpeed(steps, height, duration)
 	minutes := duration.Minutes()
@@ -34,16 +34,16 @@ func WalkingSpentCalories(steps int, weight, height float64, duration time.Durat
 
 func RunningSpentCalories(steps int, weight, height float64, duration time.Duration) (float64, error) {
 	if steps <= 0 {
-		return 0, errors.New("ошибка, некорректное количество шагов")
+		return 0, errors.New("error, incorrect number of steps")
 	}
 	if weight <= 0 {
-		return 0, errors.New("ошибка, некорректный вес пользователя")
+		return 0, errors.New("error, incorrect user weight")
 	}
 	if height <= 0 {
-		return 0, errors.New("ошибка, некорректный рост пользователя")
+		return 0, errors.New("error, incorrect user height")
 	}
 	if duration <= 0 {
-		return 0, errors.New("ошибка, некорректная продолжительность бега")
+		return 0, errors.New("error, incorrect running duration")
 	}
 	meanspeed := MeanSpeed(steps, height, duration)
 

@@ -18,14 +18,15 @@ func Info(dataset []string, dp DataParser) {
 	for _, s := range dataset {
 		err := dp.Parse(s)
 		if err != nil {
-			log.Println("ошибка при обработке строки:", s)
+			log.Println("error processing string:", s)
 			continue
 		}
-	}
-	info, err := dp.ActionInfo()
-	if err != nil {
-		log.Println("ошибка при сформировании строки с информацией об активности")
-	}
-	fmt.Println(info)
+		info, err := dp.ActionInfo()
+		if err != nil {
+			log.Println("error generating activity information string")
+			continue
+		}
+		fmt.Println(info)
 
+	}
 }
